@@ -43,6 +43,9 @@ ENV NODE_ENV=${NODE_ENV}
 # Create data directory with proper permissions
 RUN mkdir -p /app/data && chown -R nodejs:nodejs /app/data
 
+# Create documents directory with proper permissions
+RUN mkdir -p /app/data/documents && chown -R nodejs:nodejs /app/data/documents
+
 # Switch to non-root user
 USER nodejs
 

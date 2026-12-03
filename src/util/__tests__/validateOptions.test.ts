@@ -503,40 +503,40 @@ describe("validateOptions", () => {
       expect(() => validateOffline(options)).toThrow(/Invalid source type/);
     });
 
-    describe("sourceTypeOfflineValidation", () => {
-      it('should skip local source type validation when set to "false"', () => {
+    describe("dangerouslySkipBootstrapValidation", () => {
+      it('should skip local source type validation when set to "true"', () => {
         const options: CommandLineOptions = {
           sourceType: OptSourceType.Local,
           documentsSubdirectory: "documents",
           auth: [OptAuthMethod.Open],
           baseUrl: "https://example.com",
-          sourceTypeOfflineValidation: "false",
+          dangerouslySkipBootstrapValidation: "true",
         };
 
         // missing directory would normally throw, but validation is skipped
         expect(() => validateOffline(options)).not.toThrow();
       });
 
-      it('should skip GitHub source type validation when set to "false"', () => {
+      it('should skip GitHub source type validation when set to "true"', () => {
         const options: CommandLineOptions = {
           sourceType: OptSourceType.Github,
           documentsSubdirectory: "documents",
           auth: [OptAuthMethod.Open],
           baseUrl: "https://example.com",
-          sourceTypeOfflineValidation: "false",
+          dangerouslySkipBootstrapValidation: "true",
         };
 
         // missing github params would normally throw, but validation is skipped
         expect(() => validateOffline(options)).not.toThrow();
       });
 
-      it('should still run validation when set to "true"', () => {
+      it('should still run validation when set to "false"', () => {
         const options: CommandLineOptions = {
           sourceType: OptSourceType.Local,
           documentsSubdirectory: "documents",
           auth: [OptAuthMethod.Open],
           baseUrl: "https://example.com",
-          sourceTypeOfflineValidation: "true",
+          dangerouslySkipBootstrapValidation: "false",
         };
 
         expect(() => validateOffline(options)).toThrow(ValidationError);
