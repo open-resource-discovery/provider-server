@@ -61,6 +61,11 @@ program
     "--status-dashboard-enabled <statusDashboardEnabled>",
     "Enable/disable status dashboard (true/false)",
     process.env.STATUS_DASHBOARD_ENABLED || "true",
+  )
+  .option(
+    "--source-type-offline-validation <sourceTypeOfflineValidation>",
+    `Enable/disable source type offline validation during bootstrap (true/false)`,
+    process.env.ORD_SOURCE_TYPE_OFFLINE_VALIDATION || "true",
   );
 
 program.version(packageJson.version);

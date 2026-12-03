@@ -55,4 +55,5 @@ export interface CommandLineOptions {
   cors?: string;
   updateDelay?: string;
   statusDashboardEnabled?: string;
+  sourceTypeOfflineValidation?: string;
 }

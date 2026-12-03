@@ -294,6 +294,10 @@ function validateAuthOptions(authMethods: OptAuthMethod[], errors: string[]): vo
 }
 
 function validateSourceTypeOptionsOffline(options: CommandLineOptions, errors: string[]): void {
+  if (options.sourceTypeOfflineValidation === "false") {
+    return;
+  }
+
   const missingParams: string[] = [];
 
   switch (options.sourceType) {

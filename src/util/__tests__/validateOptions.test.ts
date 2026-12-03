@@ -503,6 +503,59 @@ describe("validateOptions", () => {
       expect(() => validateOffline(options)).toThrow(/Invalid source type/);
     });
 
+    describe("sourceTypeOfflineValidation", () => {
+      it('should skip local source type validation when set to "false"', () => {
+        const options: CommandLineOptions = {
+          sourceType: OptSourceType.Local,
+          documentsSubdirectory: "documents",
+          auth: [OptAuthMethod.Open],
+          baseUrl: "https://example.com",
+          sourceTypeOfflineValidation: "false",
+        };
+
+        // missing directory would normally throw, but validation is skipped
+        expect(() => validateOffline(options)).not.toThrow();
+      });
+
+      it('should skip GitHub source type validation when set to "false"', () => {
+        const options: CommandLineOptions = {
+          sourceType: OptSourceType.Github,
+          documentsSubdirectory: "documents",
+          auth: [OptAuthMethod.Open],
+          baseUrl: "https://example.com",
+          sourceTypeOfflineValidation: "false",
+        };
+
+        // missing github params would normally throw, but validation is skipped
+        expect(() => validateOffline(options)).not.toThrow();
+      });
+
+      it('should still run validation when set to "true"', () => {
+        const options: CommandLineOptions = {
+          sourceType: OptSourceType.Local,
+          documentsSubdirectory: "documents",
+          auth: [OptAuthMethod.Open],
+          baseUrl: "https://example.com",
+          sourceTypeOfflineValidation: "true",
+        };
+
+        expect(() => validateOffline(options)).toThrow(ValidationError);
+        expect(() => validateOffline(options)).toThrow('--directory (-d) is required when --source-type is "local"');
+      });
+
+      it("should still run validation when not set", () => {
+        const options: CommandLineOptions = {
+          sourceType: OptSourceType.Local,
+          documentsSubdirectory: "documents",
+          auth: [OptAuthMethod.Open],
+          baseUrl: "https://example.com",
+        };
+
+        expect(() => validateOffline(options)).toThrow(ValidationError);
+        expect(() => validateOffline(options)).toThrow('--directory (-d) is required when --source-type is "local"');
+      });
+    });
+
     it("should throw ValidationError when BASIC_AUTH is not an object", () => {
       const mockStatSync = jest.spyOn(fs, "statSync");
       const mockReaddirSync = jest.spyOn(fs, "readdirSync");
