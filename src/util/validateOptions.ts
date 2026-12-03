@@ -294,25 +294,27 @@ function validateAuthOptions(authMethods: OptAuthMethod[], errors: string[]): vo
 }
 
 function validateSourceTypeOptionsOffline(options: CommandLineOptions, errors: string[]): void {
-  if (options.dangerouslySkipBootstrapValidation === "true") {
-    return;
-  }
-
   const missingParams: string[] = [];
 
   switch (options.sourceType) {
     case OptSourceType.Local:
-      if (!options.directory) {
-        errors.push('--directory (-d) is required when --source-type is "local"');
-      } else {
-        try {
-          validateLocalDirectory(options.directory, options.documentsSubdirectory);
-        } catch (error: unknown) {
-          errors.push(error instanceof LocalDirectoryError ? error.message : String(error));
+      // --dangerously-skip-bootstrap-validation defers local directory checks so the server
+      // can start before the ORD document directory is created (Metadata Publishing use-case).
+      if (options.dangerouslySkipBootstrapValidation !== "true") {
+        if (!options.directory) {
+          errors.push('--directory (-d) is required when --source-type is "local"');
+        } else {
+          try {
+            validateLocalDirectory(options.directory, options.documentsSubdirectory);
+          } catch (error: unknown) {
+            errors.push(error instanceof LocalDirectoryError ? error.message : String(error));
+          }
         }
       }
       break;
     case OptSourceType.Github:
+      // GitHub mandatory parameters are always validated regardless of the skip flag —
+      // the flag only defers local filesystem checks, not remote connection configuration.
       if (!options.githubApiUrl) missingParams.push("--github-api-url");
       if (!options.githubRepository) missingParams.push("--github-repository");
       if (!options.githubBranch) missingParams.push("--github-branch");
