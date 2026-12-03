@@ -4,9 +4,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [unreleased]
 
+## [[1.4.0](https://github.com/open-resource-discovery/provider-server/releases/tag/v1.4.0)] - 2026-12-03
+
 ### Changed
 
-- Update the ORD specification dependency and bundled examples to ORD 1.17.
+- Update the ORD specification dependency and bundled examples to ORD 1.17.2.
+- Add CLI option '--source-type-offline-validation <true|false>'
 
 ## [[1.3.1](https://github.com/open-resource-discovery/provider-server/releases/tag/v1.3.1)] - 2026-11-04
 
