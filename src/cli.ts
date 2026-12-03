@@ -63,9 +63,9 @@ program
     process.env.STATUS_DASHBOARD_ENABLED || "true",
   )
   .option(
-    "--source-type-offline-validation <sourceTypeOfflineValidation>",
+    "--dangerously-skip-bootstrap-validation <dangerouslySkipBootstrapValidation>",
     `Enable/disable source type offline validation during bootstrap (true/false)`,
-    process.env.ORD_SOURCE_TYPE_OFFLINE_VALIDATION || "true",
+    process.env.ORD_SKIP_BOOTSTRAP_VALIDATION || "false",
   );
 
 program.version(packageJson.version);
