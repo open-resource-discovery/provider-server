@@ -488,6 +488,77 @@ describe("validateOptions", () => {
       };
 
       expect(() => validateOffline(options)).toThrow(ValidationError);
+      expect(() => validateOffline(options)).toThrow(
+        "Detected missing parameters for github source type: --github-api-url, --github-repository, --github-branch, --github-token",
+      );
+    });
+
+    it("should throw ValidationError when only --github-api-url is missing", () => {
+      const options: CommandLineOptions = {
+        sourceType: OptSourceType.Github,
+        documentsSubdirectory: "documents",
+        auth: [OptAuthMethod.Open],
+        baseUrl: "https://example.com",
+        githubRepository: "org/repo",
+        githubBranch: "main",
+        githubToken: "ghp_token",
+      };
+
+      expect(() => validateOffline(options)).toThrow(ValidationError);
+      expect(() => validateOffline(options)).toThrow(
+        "Detected missing parameters for github source type: --github-api-url",
+      );
+    });
+
+    it("should throw ValidationError when only --github-repository is missing", () => {
+      const options: CommandLineOptions = {
+        sourceType: OptSourceType.Github,
+        documentsSubdirectory: "documents",
+        auth: [OptAuthMethod.Open],
+        baseUrl: "https://example.com",
+        githubApiUrl: "https://api.github.com",
+        githubBranch: "main",
+        githubToken: "ghp_token",
+      };
+
+      expect(() => validateOffline(options)).toThrow(ValidationError);
+      expect(() => validateOffline(options)).toThrow(
+        "Detected missing parameters for github source type: --github-repository",
+      );
+    });
+
+    it("should throw ValidationError when only --github-branch is missing", () => {
+      const options: CommandLineOptions = {
+        sourceType: OptSourceType.Github,
+        documentsSubdirectory: "documents",
+        auth: [OptAuthMethod.Open],
+        baseUrl: "https://example.com",
+        githubApiUrl: "https://api.github.com",
+        githubRepository: "org/repo",
+        githubToken: "ghp_token",
+      };
+
+      expect(() => validateOffline(options)).toThrow(ValidationError);
+      expect(() => validateOffline(options)).toThrow(
+        "Detected missing parameters for github source type: --github-branch",
+      );
+    });
+
+    it("should throw ValidationError when only --github-token is missing", () => {
+      const options: CommandLineOptions = {
+        sourceType: OptSourceType.Github,
+        documentsSubdirectory: "documents",
+        auth: [OptAuthMethod.Open],
+        baseUrl: "https://example.com",
+        githubApiUrl: "https://api.github.com",
+        githubRepository: "org/repo",
+        githubBranch: "main",
+      };
+
+      expect(() => validateOffline(options)).toThrow(ValidationError);
+      expect(() => validateOffline(options)).toThrow(
+        "Detected missing parameters for github source type: --github-token",
+      );
     });
 
     it("should throw ValidationError for invalid source type", () => {
@@ -517,16 +588,36 @@ describe("validateOptions", () => {
         expect(() => validateOffline(options)).not.toThrow();
       });
 
-      it('should skip GitHub source type validation when set to "true"', () => {
+      it('should still validate GitHub mandatory parameters when set to "true" (flag only defers local filesystem checks)', () => {
         const options: CommandLineOptions = {
           sourceType: OptSourceType.Github,
           documentsSubdirectory: "documents",
           auth: [OptAuthMethod.Open],
           baseUrl: "https://example.com",
           dangerouslySkipBootstrapValidation: "true",
+          // all four GitHub params intentionally omitted
         };
 
-        // missing github params would normally throw, but validation is skipped
+        // GitHub connection config is always required — the skip flag must NOT bypass it
+        expect(() => validateOffline(options)).toThrow(ValidationError);
+        expect(() => validateOffline(options)).toThrow(
+          "Detected missing parameters for github source type: --github-api-url, --github-repository, --github-branch, --github-token",
+        );
+      });
+
+      it("should not throw when all GitHub mandatory params are present and skip flag is set", () => {
+        const options: CommandLineOptions = {
+          sourceType: OptSourceType.Github,
+          documentsSubdirectory: "documents",
+          auth: [OptAuthMethod.Open],
+          baseUrl: "https://example.com",
+          dangerouslySkipBootstrapValidation: "true",
+          githubApiUrl: "https://api.github.com",
+          githubRepository: "org/repo",
+          githubBranch: "main",
+          githubToken: "ghp_token",
+        };
+
         expect(() => validateOffline(options)).not.toThrow();
       });
 

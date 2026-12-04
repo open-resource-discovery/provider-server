@@ -64,7 +64,7 @@ program
   )
   .option(
     "--dangerously-skip-bootstrap-validation <dangerouslySkipBootstrapValidation>",
-    `Enable/disable source type offline validation during bootstrap (true/false)`,
+    `Defer local filesystem validation during bootstrap (true/false). When set to true, local directory checks are skipped at startup (Metadata Publishing use-case). GitHub mandatory parameters are always validated regardless of this flag.`,
     process.env.ORD_SKIP_BOOTSTRAP_VALIDATION || "false",
   );
 
