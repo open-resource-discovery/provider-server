@@ -83,7 +83,7 @@
     "jest-watch-typeahead": "3.0.1",
     "jsdom": "31.0.1",
     "lint-staged": "17.6.3",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "rimraf": "6.1.4",
