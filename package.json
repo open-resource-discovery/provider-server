@@ -45,7 +45,7 @@
     "@fastify/cors": "11.4.3",
     "@fastify/etag": "6.2.2",
     "@fastify/static": "11.0.0",
-    "@fastify/websocket": "11.3.7",
+    "@fastify/websocket": "11.3.8",
     "@octokit/rest": "22.0.1",
     "@open-resource-discovery/explorer": "0.2.1",
     "@open-resource-discovery/specification": "1.17.2",
