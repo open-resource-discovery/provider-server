@@ -117,12 +117,12 @@
     "hono": "4.13.23",
     "fast-xml-parser": "5.12.1",
     "seroval": "1.8.6",
-    "undici": "8.14.0",
+    "undici": "8.14.1",
     "@scalar/json-magic": {
-      "undici": "8.14.0"
+      "undici": "8.14.1"
     },
     "isomorphic-dompurify": {
-      "undici": "8.14.0"
+      "undici": "8.14.1"
     },
     "@typescript-eslint/typescript-estree": {
       "minimatch": "11.0.10"
