@@ -120,7 +120,7 @@
     "find-my-way": "9.10.2",
     "hono": "4.13.23",
     "fast-xml-parser": "5.12.1",
-    "seroval": "1.8.6",
+    "seroval": "1.9.1",
     "undici": "8.14.1",
     "@scalar/json-magic": {
       "undici": "8.14.1"
