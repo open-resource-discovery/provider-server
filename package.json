@@ -130,6 +130,13 @@
     },
     "@typescript-eslint/typescript-estree": {
       "minimatch": "11.0.13"
+    },
+    "@eslint/config-array": {
+      "minimatch": "11.0.13"
+    },
+    "@scalar/agent-chat": {
+      "ai": "6.0.214",
+      "@ai-sdk/vue": "3.0.214"
     }
   }
 }
