@@ -18,7 +18,7 @@
     {
       "groupName": "Node.js",
       "matchManagers": ["dockerfile", "github-actions"],
-      "matchPackageNames": ["node"],
+      "matchDepNames": ["node"],
       "matchUpdateTypes": ["major", "minor", "patch", "digest"],
       "semanticCommitType": "chore",
       "automerge": true
@@ -90,6 +90,14 @@
       "matchManagers": ["npm"],
       "matchDepTypes": ["dependencies", "devDependencies"],
       "matchDatasources": ["npm"],
+      "semanticCommitType": "chore",
+      "automerge": true
+    },
+    {
+      "description": "Automerge non-major bumps of the security pins in package.json overrides. Majors stay manual because the parent packages may not support them.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["overrides"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "semanticCommitType": "chore",
       "automerge": true
     }
