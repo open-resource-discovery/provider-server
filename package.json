@@ -110,7 +110,7 @@
     "zod": "4.6.7",
     "test-exclude": {
       ".": "8.0.0",
-      "minimatch": "11.0.13"
+      "minimatch": "11.0.19"
     },
     "glob": "15.0.2",
     "js-yaml": "5.5.1",
@@ -129,10 +129,10 @@
       "undici": "8.14.1"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.13"
+      "minimatch": "11.0.19"
     },
     "@eslint/config-array": {
-      "minimatch": "11.0.13"
+      "minimatch": "11.0.19"
     },
     "@scalar/agent-chat": {
       "ai": "6.0.351",
