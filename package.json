@@ -104,23 +104,23 @@
   },
   "overrides": {
     "content-disposition": "3.1.0",
-    "cross-spawn": "7.1.2",
+    "cross-spawn": "8.0.0",
     "dompurify": "3.5.2",
-    "ws": "8.23.1",
+    "ws": "8.23.4",
     "zod": "4.6.7",
     "test-exclude": {
       ".": "8.0.0",
       "minimatch": "11.0.19"
     },
-    "glob": "15.0.2",
-    "js-yaml": "5.5.1",
+    "glob": "15.0.10",
+    "js-yaml": "5.6.1",
     "esbuild": "0.28.2",
-    "brace-expansion": "5.1.2",
+    "brace-expansion": "5.1.6",
     "fast-uri": "4.2.4",
     "find-my-way": "9.10.2",
-    "hono": "4.13.23",
+    "hono": "4.13.26",
     "fast-xml-parser": "5.12.1",
-    "seroval": "1.8.6",
+    "seroval": "1.9.5",
     "undici": "8.14.1",
     "@scalar/json-magic": {
       "undici": "8.14.1"
@@ -135,8 +135,8 @@
       "minimatch": "11.0.19"
     },
     "@scalar/agent-chat": {
-      "ai": "6.0.351",
-      "@ai-sdk/vue": "3.0.351"
+      "ai": "7.1.18",
+      "@ai-sdk/vue": "4.0.208"
     }
   }
 }
