@@ -119,7 +119,7 @@
     "fast-uri": "4.2.4",
     "find-my-way": "9.10.2",
     "hono": "4.13.26",
-    "fast-xml-parser": "5.12.1",
+    "fast-xml-parser": "5.12.2",
     "seroval": "1.9.5",
     "undici": "8.14.1",
     "@scalar/json-magic": {
