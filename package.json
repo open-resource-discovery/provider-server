@@ -117,7 +117,7 @@
     "esbuild": "0.28.2",
     "brace-expansion": "5.1.6",
     "fast-uri": "4.2.4",
-    "find-my-way": "9.10.2",
+    "find-my-way": "9.11.0",
     "hono": "4.13.26",
     "fast-xml-parser": "5.12.1",
     "seroval": "1.9.5",
