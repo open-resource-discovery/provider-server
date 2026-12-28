@@ -135,7 +135,7 @@
       "minimatch": "11.0.28"
     },
     "@scalar/agent-chat": {
-      "ai": "7.1.20",
+      "ai": "7.1.21",
       "@ai-sdk/vue": "4.0.211"
     }
   }
