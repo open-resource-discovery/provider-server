@@ -136,7 +136,7 @@
     },
     "@scalar/agent-chat": {
       "ai": "7.1.21",
-      "@ai-sdk/vue": "4.0.211"
+      "@ai-sdk/vue": "4.0.213"
     }
   }
 }
