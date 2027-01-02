@@ -86,7 +86,7 @@
     "prettier": "3.10.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "ts-jest": "29.4.16",
     "tsc-alias": "1.9.13",
     "tsx": "4.23.18",
